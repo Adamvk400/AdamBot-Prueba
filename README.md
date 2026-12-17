@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="media/menus/menu.jpg" alt="ChimBot" width="85%">
+  <img src="media/menus/menu.jpg" alt="AdamBot" width="85%">
 </p>
 
-<h1 align="center">𝓒𝓱𝓲𝓶𝓑𝓸𝓽 🌵</h1>
+<h1 align="center">𝓐𝓭𝓪𝓶𝓑𝓸𝓽🌵</h1>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=3000&pause=1200&color=CE1126&center=true&vCenter=true&width=600&lines=Bot+de+WhatsApp+multi-dispositivo+hecho+con+Baileys;Econom%C3%ADa%2C+casino+y+juegos;Stickers%2C+descargas+y+moderaci%C3%B3n+de+grupos" alt="Bot de WhatsApp creado con Baileys: economía, casino, juegos, stickers, descargas y moderación de grupos.">
@@ -21,8 +21,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/edwiinjvg/chimbot/issues/new?labels=bug"><img src="https://img.shields.io/badge/Reportar_un_error-CE1126?style=flat-square" alt="Reportar un error"></a>
-  <a href="https://github.com/edwiinjvg/chimbot/issues/new?labels=enhancement"><img src="https://img.shields.io/badge/Sugerir_algo-003893?style=flat-square" alt="Sugerir algo"></a>
+  <a href="https://github.com/edwiinjvg/AdamBot/issues/new?labels=bug"><img src="https://img.shields.io/badge/Reportar_un_error-CE1126?style=flat-square" alt="Reportar un error"></a>
+  <a href="https://github.com/edwiinjvg/AdamBot/issues/new?labels=enhancement"><img src="https://img.shields.io/badge/Sugerir_algo-003893?style=flat-square" alt="Sugerir algo"></a>
 </p>
 
 ---
@@ -51,11 +51,11 @@
 <br>
 
 ```bash
-git clone https://github.com/edwiinjvg/chimbot
+git clone https://github.com/edwiinjvg/AdamBot
 ```
 
 ```bash
-cd chimbot
+cd AdamBot
 ```
 
 ```bash
@@ -89,15 +89,15 @@ npm i -g pm2
 ```
 
 ```bash
-pm2 start index.js --name chimbot
+pm2 start index.js --name AdamBot
 ```
 
 | Comando | Qué hace |
 |---|---|
-| `pm2 logs chimbot` | Ver lo que está pasando |
-| `pm2 restart chimbot` | Reiniciarlo |
-| `pm2 stop chimbot` | Detenerlo |
-| `pm2 delete chimbot` | Quitarlo de PM2 |
+| `pm2 logs AdamBot` | Ver lo que está pasando |
+| `pm2 restart AdamBot` | Reiniciarlo |
+| `pm2 stop AdamBot` | Detenerlo |
+| `pm2 delete AdamBot` | Quitarlo de PM2 |
 
 > La primera vinculación hazla con `npm start`, porque PM2 no muestra bien el QR ni deja escribir.
 
@@ -163,7 +163,7 @@ pip install yt-dlp yt-dlp-ejs
 Descarga el bot e instala sus dependencias:
 
 ```bash
-git clone https://github.com/edwiinjvg/chimbot && cd chimbot
+git clone https://github.com/edwiinjvg/AdamBot && cd AdamBot
 export GYP_DEFINES="android_ndk_path=''"
 npm install
 ```
@@ -187,21 +187,21 @@ npm start
 Cuando veas que responde, ciérralo con <kbd>Ctrl</kbd> + <kbd>C</kbd> y déjalo corriendo con PM2, que lo revive si se cae:
 
 ```bash
-termux-wake-lock && npm i -g pm2 && pm2 start index.js --name chimbot && pm2 save
+termux-wake-lock && npm i -g pm2 && pm2 start index.js --name AdamBot && pm2 save
 ```
 
 Para que se prenda solo al reiniciar el celular, instala Termux:Boot, ábrelo una vez y corre:
 
 ```bash
-mkdir -p ~/.termux/boot && printf '#!/data/data/com.termux/files/usr/bin/sh\ntermux-wake-lock\ncd ~/chimbot && pm2 resurrect\n' > ~/.termux/boot/chimbot && chmod 700 ~/.termux/boot/chimbot
+mkdir -p ~/.termux/boot && printf '#!/data/data/com.termux/files/usr/bin/sh\ntermux-wake-lock\ncd ~/AdamBot && pm2 resurrect\n' > ~/.termux/boot/AdamBot && chmod 700 ~/.termux/boot/AdamBot
 ```
 
 | Comando | Qué hace |
 |---|---|
-| `pm2 logs chimbot` | Ver lo que hace el bot |
-| `pm2 restart chimbot` | Reiniciarlo |
-| `pm2 stop chimbot` | Apagarlo |
-| `pm2 start chimbot` | Prenderlo otra vez |
+| `pm2 logs AdamBot` | Ver lo que hace el bot |
+| `pm2 restart AdamBot` | Reiniciarlo |
+| `pm2 stop AdamBot` | Apagarlo |
+| `pm2 start AdamBot` | Prenderlo otra vez |
 
 </details>
 
@@ -210,10 +210,10 @@ mkdir -p ~/.termux/boot && printf '#!/data/data/com.termux/files/usr/bin/sh\nter
 <br>
 
 ```bash
-pm2 stop chimbot && cd ~/chimbot && rm -rf auth && npm run pairing
+pm2 stop AdamBot && cd ~/AdamBot && rm -rf auth && npm run pairing
 ```
 
-Cuando diga que se conectó, ciérralo con <kbd>Ctrl</kbd> + <kbd>C</kbd> y vuelve a prenderlo con `pm2 start chimbot`.
+Cuando diga que se conectó, ciérralo con <kbd>Ctrl</kbd> + <kbd>C</kbd> y vuelve a prenderlo con `pm2 start AdamBot`.
 
 > La base de datos no se borra: los usuarios conservan sus monedas y niveles.
 

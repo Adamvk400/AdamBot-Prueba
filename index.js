@@ -21,10 +21,12 @@ import { versionWhatsApp, alConectar, avisarReinicio, alCerrar, siguienteEspera,
 import welcomeEvent from './lib/events/welcome.js'
 import { detectParticipants, detectGroup, detectStub } from './lib/events/detect.js'
 import { antideleteEvent } from './lib/events/antidelete.js'
+import { verificarListaNegraAlEntrar } from './lib/events/moderation.js'
+import { registrarErrorBot } from './lib/helpers/botMonitor.js'
 
 const coloresBanner = ['#FCD116', '#2F6FDE', '#CE1126']
 const anchoConsola = process.stdout.columns || 80
-const { string: banner } = cfonts.render('ChimBot', {
+const { string: banner } = cfonts.render('AdamBot', {
   font: anchoConsola >= 66 ? 'block' : 'chrome',
   align: 'center',
   gradient: coloresBanner,
@@ -32,11 +34,11 @@ const { string: banner } = cfonts.render('ChimBot', {
   space: false
 })
 console.log('\n' + banner.replace(/^\n+|\n+$/g, '') + '\n')
-const lema = `Bot de WhatsApp · v${global.config.bot.version} · By Edwin`
+const lema = `Bot de WhatsApp · v${global.config.bot.version} · By Adam`
 console.log(' '.repeat(Math.max(0, Math.floor((anchoConsola - lema.length) / 2))) + [
   chalk.hex(coloresBanner[0])('Bot de WhatsApp'),
   chalk.hex(coloresBanner[1])(`v${global.config.bot.version}`),
-  chalk.hex(coloresBanner[2])('By Edwin')
+  chalk.hex(coloresBanner[2])('By Adam')
 ].join(chalk.gray(' · ')) + '\n')
 
 const authDir = './auth'
@@ -56,8 +58,8 @@ const ask = question => new Promise(resolve => {
   })
 })
 
-process.on('unhandledRejection', e => console.error(chalk.red('❌ unhandledRejection:'), e))
-process.on('uncaughtException', e => console.error(chalk.red('❌ uncaughtException:'), e))
+process.on('unhandledRejection', e => { registrarErrorBot('unhandledRejection', e); console.error(chalk.red('❌ unhandledRejection:'), e) })
+process.on('uncaughtException', e => { registrarErrorBot('uncaughtException', e); console.error(chalk.red('❌ uncaughtException:'), e) })
 
 loadDatabase()
 await loadPlugins()
@@ -164,6 +166,7 @@ async function startBot() {
 
   sock.ev.on('group-participants.update', async update => {
     updateGroupParticipants(update)
+    await verificarListaNegraAlEntrar(sock, update)
     await welcomeEvent(sock, update)
     await detectParticipants(sock, update)
   })

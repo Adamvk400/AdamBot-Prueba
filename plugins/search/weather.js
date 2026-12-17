@@ -1,6 +1,6 @@
 import { getJson } from '../../lib/helpers/http.js'
 
-const identidad = { 'User-Agent': 'ChimBot/1.0 (bot de WhatsApp)' }
+const identidad = { 'User-Agent': 'AdamBot/1.0 (bot de WhatsApp)' }
 
 const climas = {
   0: ['despejado', '☀️'], 1: ['casi despejado', '🌤️'], 2: ['parcialmente nublado', '⛅'], 3: ['nublado', '☁️'],

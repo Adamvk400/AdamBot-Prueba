@@ -1,6 +1,6 @@
 import { getJson, lolhuman } from '../../lib/helpers/http.js'
 
-const identidad = { 'User-Agent': 'ChimBot/1.0 (bot de WhatsApp)' }
+const identidad = { 'User-Agent': 'AdamBot/1.0 (bot de WhatsApp)' }
 const cortar = (texto, max) => texto.length > max ? texto.slice(0, max).replace(/\s+\S*$/, '') + '...' : texto
 const cifra = n => Number.isFinite(Number(n)) ? new Intl.NumberFormat('es', { notation: 'compact', maximumFractionDigits: 1 }).format(Number(n)) : '?'
 const lineas = filas => filas.filter(Boolean).join('\n')

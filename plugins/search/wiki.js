@@ -1,6 +1,6 @@
 import { getJson } from '../../lib/helpers/http.js'
 
-const identidad = { 'User-Agent': 'ChimBot/1.0 (bot de WhatsApp)' }
+const identidad = { 'User-Agent': 'AdamBot/1.0 (bot de WhatsApp)' }
 const cortar = (texto, max) => texto.length > max ? texto.slice(0, max).replace(/\s+\S*$/, '') + '...' : texto
 
 let handler = async (m, { conn, text, usedPrefix, command }) => {

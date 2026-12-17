@@ -34,7 +34,7 @@ const telefonos = [
   ['Xiaomi Redmi 9A', 'Android 11'], ['Motorola Moto G32', 'Android 13'], ['Huawei Y9 2019', 'Android 10'],
   ['Tecno Spark 10', 'Android 13'], ['iPhone 11', 'iOS 17'], ['iPhone XR', 'iOS 17'], ['iPhone 13', 'iOS 18']
 ]
-const contrasenas = ['contraseña123', 'teamo4ever', '12345678', 'soyelmasguapo', 'qwerty123', 'micontraseña', 'chimbot2026', 'nomeacuerdo']
+const contrasenas = ['contraseña123', 'teamo4ever', '12345678', 'soyelmasguapo', 'qwerty123', 'micontraseña', 'AdamBot2026', 'nomeacuerdo']
 const busquedas = [
   'cómo ser millonario sin trabajar', 'por qué no me contesta', 'cómo ganar en el jackpot del bot',
   'es normal hablar solo', 'cómo bajar de peso comiendo pizza', 'cómo volverse famoso en tiktok',

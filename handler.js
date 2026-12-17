@@ -14,6 +14,8 @@ import { economia, processEconomy, refund, precioDe, mensajeCobro, mensajeCobroM
 import { storeMessage } from './lib/events/antidelete.js'
 import antilinkEvent, { antipornoEvent } from './lib/events/antilink.js'
 import antispamEvent from './lib/events/antispam.js'
+import { moderationEvent } from './lib/events/moderation.js'
+import { procesarActividad, registrarErrorBot, registrarActividadBot, pluginDesactivado, modoMantenimiento } from './lib/helpers/botMonitor.js'
 
 const escapar = s => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')
 const esOnBot = text => {
@@ -131,6 +133,7 @@ export async function handler(sock, raw) {
     if (await antilinkEvent(sock, m)) return
     if (await antipornoEvent(sock, m)) return
     if (await antispamEvent(sock, m)) return
+    if (await moderationEvent(sock, m)) return
 
     if (m.isGroup && chat.modoadmin && !m.isAdmin && !m.isOwner) return
 
@@ -149,6 +152,7 @@ export async function handler(sock, raw) {
     const usedPrefix = global.config.prefixes.find(p => body.startsWith(p))
     if (!usedPrefix) {
       maybeReact(m, chat)
+      await procesarActividad(sock, m, { chat, isCommand: false })
       return
     }
 
@@ -161,6 +165,8 @@ export async function handler(sock, raw) {
 
     const plugin = Object.values(global.plugins).find(p => matchCommand(p, command))
     if (!plugin) return
+    if (modoMantenimiento(settings, m)) return m.reply('_🛠️ El bot está en modo mantenimiento. Inténtalo más tarde._')
+    if (pluginDesactivado(plugin, settings)) return m.reply('_⛔ Este comando está deshabilitado temporalmente por el propietario._')
     user = initUser(m.sender)
 
     const error = validatePlugin({ plugin, m, user, chat, settings, usedPrefix })
@@ -209,6 +215,7 @@ export async function handler(sock, raw) {
     } catch (e) {
       undo()
       if (m.reaccionando) m.react(global.reacciones?.error ?? '❌')
+      registrarErrorBot(`${usedPrefix}${command}`, e)
       console.error(chalk.red(`❌ Error en ${usedPrefix}${command}:`), e)
       return m.reply(global.messages.error).catch(() => {})
     } finally {
@@ -231,7 +238,10 @@ export async function handler(sock, raw) {
     } else {
       user.exp += exp
     }
+    await procesarActividad(sock, m, { chat, isCommand: true })
+    registrarActividadBot('comando', `${usedPrefix}${command}`, { who: m.pn(m.sender), chat: m.chat })
   } catch (e) {
+    registrarErrorBot('handler', e)
     console.error('❌ Error handler:', e)
   }
 }

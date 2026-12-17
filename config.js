@@ -1,15 +1,15 @@
 // --- BOT ---
 global.config = {
 bot: {
-name: '𝓒𝓱𝓲𝓶𝓑𝓸𝓽  🌵',
+name: '𝓐𝓭𝓪𝓶𝓑𝓸𝓽',
 version: '3.0.0',
-number: ''
+number: '+212616404557'
 },
 // Un solo owner: { name, number }  |  Varios: [{ name, number }, ...]
 // Opcional: lid: '...' si el bot no te reconoce como owner (el número de .lid; el bot intenta averiguarlo solo al conectarse)
 owner: {
-name: '𝓔𝓭𝔀𝓲𝓷 👑',
-number: '',
+name: 'Adam 👑',
+number: '+212616404557',
 lid: '...' // Opcional
 },
 prefixes: ['.', '!', '#', '/', '?', '*']

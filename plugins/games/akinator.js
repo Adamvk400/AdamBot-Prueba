@@ -9,7 +9,7 @@ const maxIntentosIA = 2
 const umbralSeguro = 90
 const preguntasEntreIntentos = 5
 const etiquetas = ['sí', 'no', 'no sé', 'probablemente', 'probablemente no']
-const identidad = { 'User-Agent': 'ChimBot/1.0 (bot de WhatsApp)' }
+const identidad = { 'User-Agent': 'AdamBot/1.0 (bot de WhatsApp)' }
 const partidas = new Map()
 const traducciones = new Map()
 

@@ -9,7 +9,7 @@ let handler = async (m, { conn, text, usedPrefix }) => {
   const ruta = logos[(estilo || '').toLowerCase()]
   const escrito = resto.join(' ').trim()
   if (!ruta || !escrito) {
-    await m.reply(`- _Escribe *${usedPrefix}logo <estilo> <texto>*, por ejemplo: *${usedPrefix}logo neon ChimBot*_\n- _En *glitch*, *marvel*, *avengers*, *espacio*, *acero* y *lobo* puedes separar dos textos con *|*._`)
+    await m.reply(`- _Escribe *${usedPrefix}logo <estilo> <texto>*, por ejemplo: *${usedPrefix}logo neon AdamBot*_\n- _En *glitch*, *marvel*, *avengers*, *espacio*, *acero* y *lobo* puedes separar dos textos con *|*._`)
     return false
   }
   if (escrito.length > maxLogo) {
