@@ -52,7 +52,7 @@ let handler = async (m, { conn, args, usedPrefix, command, user, isOwner }) => {
     const pendientes = Object.entries(lista)
     if (isOwner && pendientes.length) {
       const lineas = pendientes.map(([n, s]) => `  _*${n}.* ${s.nombre} (*${s.miembros}* miembros)_`)
-      return m.reply(`${caja('  📥 *「 SOLICITUDES 」* 📥', lineas)}\n- _Acepta con *${pre} aceptar <número>* o rechaza con *${pre} rechazar <número>*._ 📥`)
+      return m.reply(`${caja(' 📥 *「 SOLICITUDES 」* 📥', lineas)}\n- _Acepta con *${pre} aceptar <número>* o rechaza con *${pre} rechazar <número>*._ 📥`)
     }
     await m.reply(`- _Escribe *${pre} <link del grupo>* para pedir que entre a tu grupo._ 🤖\n- _Mi creador revisa la solicitud y, si la acepta, entro solo._ 📩`)
     return false
@@ -90,7 +90,7 @@ let handler = async (m, { conn, args, usedPrefix, command, user, isOwner }) => {
   lista[n] = { codigo, grupo: info.id, nombre, miembros: info.size ?? info.participants?.length ?? 0, jid: m.sender, chat: m.chat, fecha: Date.now() }
   const quien = m.pn(m.sender)
   const aviso = {
-    text: `${caja('  📥 *「 SOLICITUD 」* 📥', [
+    text: `${caja(' 📥 *「 SOLICITUD 」* 📥', [
       `  _De: *${tag(quien)}*_ 👤`,
       `  _Nombre: *${nombreDe(conn, m, m.sender) || 'sin nombre'}*_ 🏷️`,
       `  _Grupo: *${nombre}*_ 👥`,

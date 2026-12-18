@@ -71,6 +71,11 @@ usuario && `ᯓ 𝐏𝐞𝐝𝐢𝐝𝐨 𝐩𝐨𝐫: ${usuario}`,
 author: ''
 }
 
+global.rule34 = {
+  user_id: '4590011',
+  api_key: '0688a9ac6e2a14f6833537dc0e3cad96845046754753706c1dcb165d81a3c08b503cab2b458bc01517bedd10669a0192605d6395172ab7c1091ec34a4d1a9ee4'
+}
+
 // --- ALIAS GLOBALES
 global.owner = [].concat(global.config.owner).map(o => o.number)
 global.botName = global.config.bot.name

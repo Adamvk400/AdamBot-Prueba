@@ -2,6 +2,7 @@ import { getTarget, isBotJid, tag } from '../../lib/simple.js'
 import { isOwnerJid, isParticipantAdmin } from '../../lib/permissions.js'
 import { maxWarns } from '../../lib/helpers/warns.js'
 import { ensureModData, ensureGlobalBlacklist } from '../../lib/helpers/modlog.js'
+import { DEFAULT_BADWORDS } from '../../lib/helpers/badwordsPreset.js'
 import { caja } from '../../lib/helpers/caja.js'
 
 const fmtFecha = ts => {
@@ -14,14 +15,39 @@ let handler = async (m, { conn, text, args, usedPrefix, command, chat, participa
   const cmd = command.toLowerCase()
 
   // --- ANTIPALABRAS ---
+  if (cmd === 'antipalabras' || cmd === 'filtropalabras') {
+    if (!(m.isAdmin || m.isOwner)) return m.reply(global.messages.admin)
+    const opt = (args[0] || '').toLowerCase()
+    if (opt === 'on') {
+      chat.antipalabras = true
+      return m.reply(`✅ _Bloqueador de malas palabras *ACTIVADO* (filtro automático ${chat.useDefaultBadwords !== false ? 'activo' : 'desactivado'} + ${chat.badwords.length} personalizadas)._${!m.isBotAdmin ? `\n⚠️ ${global.messages.botAdmin}` : ''}`)
+    }
+    if (opt === 'off') {
+      chat.antipalabras = false
+      return m.reply('🔒 _Bloqueador de malas palabras *DESACTIVADO*._')
+    }
+    if (opt === 'base' || opt === 'preset') {
+      const sub = (args[1] || '').toLowerCase()
+      if (sub === 'off') { chat.useDefaultBadwords = false; return m.reply('✅ _Diccionario base desactivado: solo se bloquearán tus palabras de *addpalabra*._') }
+      if (sub === 'on') { chat.useDefaultBadwords = true; return m.reply('✅ _Diccionario base activado._') }
+    }
+    return m.reply(
+      `🤬 _*Bloqueador de malas palabras:*_ ${chat.antipalabras ? '✅ ON' : '❌ OFF'}\n` +
+      `- _Diccionario base:_ ${chat.useDefaultBadwords !== false ? `✅ ON (${DEFAULT_BADWORDS.length} palabras)` : '❌ OFF'}\n` +
+      `- _Personalizadas:_ *${chat.badwords.length}*\n\n` +
+      `_Comandos:_ *${usedPrefix}antipalabras on/off*, *${usedPrefix}antipalabras base on/off*, *${usedPrefix}addpalabra*, *${usedPrefix}delpalabra*, *${usedPrefix}palabras*`
+    )
+  }
+
   if (cmd === 'addpalabra') {
     if (!(m.isAdmin || m.isOwner)) return m.reply(global.messages.admin)
     const palabra = text.trim().toLowerCase()
     if (!palabra) return m.reply(`_Escribe la palabra a prohibir, ej: *${usedPrefix + command} grosería*_`)
     if (palabra.length < 2) return m.reply('_La palabra debe tener al menos 2 caracteres._')
     if (chat.badwords.includes(palabra)) return m.reply(`_La palabra *"${palabra}"* ya está en la lista._`)
+    chat.allowedWords = (chat.allowedWords || []).filter(w => w !== palabra)
     chat.badwords.push(palabra)
-    return m.reply(`✅ _Palabra *"${palabra}"* añadida al filtro antipalabras._\n${chat.antipalabras ? '' : `⚠️ _Recuerda activarlo con *${usedPrefix}on antipalabras*._`}`.trim())
+    return m.reply(`✅ _Palabra *"${palabra}"* añadida al filtro antipalabras._\n${chat.antipalabras ? '' : `⚠️ _Actívalo con *${usedPrefix}antipalabras on*._`}`.trim())
   }
 
   if (cmd === 'delpalabra') {
@@ -29,18 +55,27 @@ let handler = async (m, { conn, text, args, usedPrefix, command, chat, participa
     const palabra = text.trim().toLowerCase()
     if (!palabra) return m.reply(`_Escribe la palabra a eliminar, ej: *${usedPrefix + command} palabra*_`)
     const idx = chat.badwords.indexOf(palabra)
-    if (idx === -1) return m.reply(`_La palabra *"${palabra}"* no está en la lista._`)
-    chat.badwords.splice(idx, 1)
-    return m.reply(`✅ _Palabra *"${palabra}"* eliminada de la lista._`)
+    if (idx !== -1) {
+      chat.badwords.splice(idx, 1)
+      return m.reply(`✅ _Palabra *"${palabra}"* eliminada de la lista._`)
+    }
+    if (DEFAULT_BADWORDS.includes(palabra)) {
+      chat.allowedWords = Array.isArray(chat.allowedWords) ? chat.allowedWords : []
+      if (!chat.allowedWords.includes(palabra)) chat.allowedWords.push(palabra)
+      return m.reply(`✅ _Palabra *"${palabra}"* permitida (excluida del filtro base)._`)
+    }
+    return m.reply(`_La palabra *"${palabra}"* no está en la lista._`)
   }
 
   if (cmd === 'palabras' || cmd === 'listapalabras') {
     if (!(m.isAdmin || m.isOwner)) return m.reply(global.messages.admin)
+    const baseTxt = chat.useDefaultBadwords !== false ? `✅ Diccionario base (${DEFAULT_BADWORDS.length} palabras)` : '❌ Diccionario base desactivado'
     if (!chat.badwords.length) {
-      return m.reply(`_No hay palabras prohibidas configuradas._\n_Usa *${usedPrefix}addpalabra <palabra>* para añadir una._`)
+      return m.reply(`🤬 _*Filtro antipalabras:*_ ${chat.antipalabras ? '✅' : '❌'}\n_${baseTxt}_\n_No hay palabras personalizadas. Usa *${usedPrefix}addpalabra <palabra>*._`)
     }
     return m.reply(caja(' 🤬 *「 PALABRAS PROHIBIDAS 」* 🤬', [
       ` _Estado:_ ${chat.antipalabras ? '✅ Activado' : '❌ Desactivado'}`,
+      ` _Base:_ ${baseTxt}`,
       ...chat.badwords.map((p, i) => ` ${i + 1}. ${p}`)
     ]))
   }
@@ -196,6 +231,7 @@ let handler = async (m, { conn, text, args, usedPrefix, command, chat, participa
 }
 
 handler.command = [
+  'antipalabras', 'filtropalabras',
   'addpalabra', 'delpalabra', 'palabras', 'listapalabras',
   'verwarns', 'miswarns', 'resetwarns', 'limpiarwarns',
   'infracciones', 'modlog', 'expulsiones', 'banlog',

@@ -15,7 +15,7 @@ function formatoResultados(enc) {
     const c = conteos[i]
     const pct = total ? Math.round((c / total) * 100) : 0
     const barra = '█'.repeat(Math.round(pct / 10)) + '░'.repeat(10 - Math.round(pct / 10))
-    lineas.push(` *${i + 1}.* ${op}\n    ${barra} ${pct}% (${c})`)
+    lineas.push(` *${i + 1}.* *${op}*\n    ${barra} ${pct}% · ${c} ${c === 1 ? 'voto' : 'votos'}`)
   })
   return caja(' 📊 *「 ENCUESTA 」* 📊', lineas)
 }

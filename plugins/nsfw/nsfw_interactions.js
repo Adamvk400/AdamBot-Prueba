@@ -1,5 +1,6 @@
 import { getTarget, tag } from '../../lib/simple.js'
 import { obtenerMediaNsfw } from '../../lib/helpers/nsfwApi.js'
+import { descargarMediaSegura, gifAMp4, normalizarMp4 } from '../../lib/helpers/media.js'
 
 const interacciones = {
   morder18: {
@@ -88,11 +89,20 @@ let handler = async (m, { conn, command, usedPrefix }) => {
   const url = await obtenerMediaNsfw(def.cat).catch(() => null)
   if (url) {
     try {
-      await conn.sendMessage(m.chat, {
-        ...(esVideo(url) ? { video: { url }, gifPlayback: true } : { image: { url } }),
-        caption,
-        mentions: [m.sender, who]
-      }, { quoted: m })
+      const { buffer, contentType } = await descargarMediaSegura(url)
+      const esGif = /gif/.test(contentType) || /\.gif(\?|$)/i.test(url)
+      const esWebm = /webm/.test(contentType) || /\.webm(\?|$)/i.test(url)
+      const esMp4 = /mp4|video/.test(contentType) || /\.(mp4|m4v)(\?|$)/i.test(url)
+
+      if (esGif || esWebm) {
+        const mp4 = await gifAMp4(buffer, esWebm ? 'webm' : 'gif')
+        await conn.sendMessage(m.chat, { video: mp4, mimetype: 'video/mp4', gifPlayback: true, caption, mentions: [m.sender, who] }, { quoted: m })
+      } else if (esMp4) {
+        const mp4 = await normalizarMp4(buffer)
+        await conn.sendMessage(m.chat, { video: mp4, mimetype: 'video/mp4', gifPlayback: true, caption, mentions: [m.sender, who] }, { quoted: m })
+      } else {
+        await conn.sendMessage(m.chat, { image: buffer, caption, mentions: [m.sender, who] }, { quoted: m })
+      }
       return
     } catch {}
   }

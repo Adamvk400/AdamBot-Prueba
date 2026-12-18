@@ -104,19 +104,21 @@ let handler = async (m, { conn, args, text, command, usedPrefix, settings }) => 
     ]))
   }
 
-  if (cmd === 'listgroups' || cmd === 'grupos') {
-    const groupEntries = Object.entries(chats).filter(([k]) => k.endsWith('@g.us'))
-    if (!groupEntries.length) return m.reply('_No hay grupos registrados todavía._')
+ if (cmd === 'listgroups' || cmd === 'grupos') {
+    let participando = {}
+    try {
+      participando = await conn.groupFetchAllParticipating()
+    } catch {}
+    const groupEntries = Object.entries(participando)
+      .sort((a, b) => (b[1].participants?.length || 0) - (a[1].participants?.length || 0))
+    if (!groupEntries.length) return m.reply('_El bot no está en ningún grupo ahora mismo._')
     const lineas = []
-    for (const [i, [jid, c]] of groupEntries.slice(0, 20).entries()) {
-      let nombre = jid
-      let miembros = '?'
-      try {
-        const meta = await conn.groupMetadata(jid)
-        nombre = meta.subject || jid
-        miembros = meta.participants?.length ?? '?'
-      } catch {}
-      lineas.push(` ${i + 1}. *${nombre}* (${miembros} miembros)\n    ID: \`${jid}\` | Bot:${c.bot === false ? '❌' : '✅'} NSFW:${c.nsfw ? '🔞' : '🔒'}`)
+    for (const [i, [jid, meta]] of groupEntries.slice(0, 20).entries()) {
+      const c = chats[jid] || {}
+      const nombre = meta.subject || 'Sin nombre'
+      const miembros = meta.participants?.length ?? meta.size ?? '?'
+      if (lineas.length) lineas.push('')
+      lineas.push(` ${i + 1}. *${nombre}*\n    👥 ${miembros} miembros · Bot ${c.bot === false ? '❌' : '✅'} \n    🆔 \`${jid}\``)
     }
     return m.reply(caja(` 🏘️ *「 GRUPOS (${groupEntries.length}) 」* 🏘️`, lineas))
   }

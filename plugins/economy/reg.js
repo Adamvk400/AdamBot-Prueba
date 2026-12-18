@@ -53,7 +53,7 @@ let handler = async (m, { conn, args, command, usedPrefix }) => {
         user.hasRegisteredBefore = true
       }
 
-      const datos = caja(' ✅ *「 REGISTRO  」* ✅ ', [
+      const datos = caja(' ✅ *「 REGISTRO 」* ✅', [
         ` _Nombre: *${nameRaw}*_ 👤`,
         ` _Edad: *${age}*_ ⏳`,
         ` _ID: *${user.id}*_ 🆔`
